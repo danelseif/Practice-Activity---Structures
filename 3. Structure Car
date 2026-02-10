@@ -1,0 +1,59 @@
+#include <iostream>
+using namespace std;
+
+// Creates a structure that holds car details
+struct Car {
+    char brand[20];
+    char model[20];
+    int year;
+    float mileage;
+};
+
+// Calculates the depreciation of the car through its mileage and return its corresponding percent
+float calculateDepreciation(float mileage) {
+    float percent;
+    if(mileage < 10000) {
+        percent = 0;
+        return percent;
+    }
+    else if(mileage >= 10000 && mileage < 50000) {
+        percent = 10;
+        return percent;
+    }
+    else if(mileage >= 50000 && mileage < 100000) {
+        percent = 20;
+        return percent;
+    }
+    else if(mileage > 100000) 
+        percent = 30;
+        return percent;
+    }
+
+ // Display car details    
+void displayCarDetails(Car car) {
+    cout << "\nCar Details:\n";
+    cout << "Brand: " << car.brand << endl;
+    cout << "Model: " << car.model << endl;
+    cout << "Year: " << car.year << endl;
+    cout << "Mileage: " << car.mileage << endl;
+    cout << "Depreciation: " << calculateDepreciation(car.mileage) << "%" << endl;
+    
+}
+
+int main() {
+    Car car;
+
+    // Asks the user for infos
+    cout << "Enter the brand of the car: ";
+    cin >> car.brand;
+    cout << "Enter the model of the car: ";
+    cin >> car.model;
+    cout << "Enter the year of the car: ";
+    cin >> car.year;
+    cout << "Enter the mileage of the car: ";
+    cin >> car.mileage;
+    
+    displayCarDetails(car);
+    return 0;
+}
+
