@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+struct Person {
+    char name[50];
+    int age;
+};
+
+int main() {
+    int n;
+    cout << "Enter the number of people: ";
+    cin >> n;
+    
+    Person prsn[n];
+    int sum = 0;
+    for(int i = 0; i < n; i++) {
+        
+        cout << "Enter name of person " << i+1 << ": ";
+        cin >> prsn[i].name;
+        
+        cout << "Enter age of person " << i+1 << ": ";
+        cin >> prsn[i].age;
+        
+        sum += prsn[i].age;
+    }
+    
+    int average = sum / n;
+    cout << "The average age of the people is " << average;
+    
+    return 0;
+}
+
